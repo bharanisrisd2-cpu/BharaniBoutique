@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>{{ category }} | BharaniBoutique</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            background: #fff8f5;
+        }
+
+        nav {
+            background: #5a2638;
+            padding: 18px 7%;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: white;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+        }
+
+        .title {
+            text-align: center;
+            padding: 55px 20px 35px;
+        }
+
+        .title h1 {
+            color: #5a2638;
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .title p {
+            color: #777;
+        }
+
+        .products {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns:
+            repeat(auto-fit, minmax(230px, 1fr));
+
+            gap: 30px;
+
+            padding-bottom: 60px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+
+            box-shadow:
+            0 5px 18px rgba(0,0,0,0.08);
+
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+        }
+
+        .no-image {
+            height: 320px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            background: #eee;
+            color: #777;
+        }
+
+        .details {
+            padding: 20px;
+        }
+
+        .details h2 {
+            color: #5a2638;
+            margin-bottom: 8px;
+        }
+
+        .category {
+            color: #b05a7a;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            color: #666;
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        .price {
+            color: #5a2638;
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        .empty {
+            text-align: center;
+            grid-column: 1 / -1;
+            padding: 60px;
+            color: #777;
+        }
+
+        footer {
+            background: #5a2638;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+<nav>
+
+    <div class="logo">
+        🌸 BharaniBoutique
+    </div>
+
+    <div>
+
+        <a href="/">Home</a>
+
+        <a href="/products/">Products</a>
+
+        <a href="/about/">About</a>
+
+        <a href="/contact/">Contact</a>
+
+    </div>
+
+</nav>
+
+
+<section class="title">
+
+    <h1>
+        {{ category }} Collection
+    </h1>
+
+    <p>
+        Discover our beautiful {{ category }} collection
+    </p>
+
+</section>
+
+
+<div class="products">
+
+    {% for product in products %}
+
+        <div class="card">
+
+            <a href="{% url 'product_detail' product.id %}"
+            style="text-decoration:none; color:inherit;">
+
+            {% if product.image %}
+
+                <img
+                    src="{{ product.image.url }}"
+                    alt="{{ product.name }}"
+                >
+
+            {% else %}
+
+                <div class="no-image">
+                    No Image
+                </div>
+
+            {% endif %}
+
+
+            <div class="details">
+
+                <h2>
+                    {{ product.name }}
+                </h2>
+
+                <p class="category">
+                    {{ product.category }}
+                </p>
+
+                <p class="description">
+                    {{ product.description }}
+                </p>
+
+                <p class="price">
+                    ₹{{ product.price }}
+                </p>
+
+            </div>
+
+        </div>
+
+    {% empty %}
+
+        <div class="empty">
+
+            <h2>
+                No {{ category }} products available yet.
+            </h2>
+
+            <p>
+                Please check back soon!
+            </p>
+
+        </div>
+
+    {% endfor %}
+
+</div>
+
+
+<footer>
+
+    <p>© 2026 BharaniBoutique</p>
+
+    <p>Beautiful Fashion • Beautiful You</p>
+
+</footer>
+
+
+</body>
+
+</html>

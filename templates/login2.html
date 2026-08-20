@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | BharaniBoutique</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #fff8f5;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .login-container {
+            width: 90%;
+            max-width: 950px;
+            min-height: 550px;
+
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+
+            background: white;
+            border-radius: 25px;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 10px 35px rgba(0,0,0,0.12);
+        }
+
+        /* LEFT SIDE */
+
+        .welcome {
+            background: #5a2638;
+            color: white;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+
+            text-align: center;
+
+            padding: 40px;
+        }
+
+        .welcome h1 {
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+
+        .welcome p {
+            line-height: 1.8;
+            opacity: 0.9;
+        }
+
+        /* RIGHT SIDE */
+
+        .login-box {
+            padding: 55px 45px;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .login-box h2 {
+            color: #5a2638;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .login-box .subtitle {
+            color: #777;
+            margin-bottom: 30px;
+        }
+
+        label {
+            color: #555;
+            font-weight: 600;
+            margin-bottom: 7px;
+            display: block;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+
+            border: 1px solid #ddd;
+            border-radius: 10px;
+
+            margin-bottom: 20px;
+
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #b05a7a;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+
+            border: none;
+            border-radius: 25px;
+
+            background: #5a2638;
+            color: white;
+
+            font-size: 16px;
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+        .login-btn:hover {
+            opacity: 0.9;
+        }
+
+        .register {
+            text-align: center;
+            margin-top: 25px;
+            color: #777;
+        }
+
+        .register a {
+            color: #b05a7a;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .home-link {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .home-link a {
+            color: #5a2638;
+            text-decoration: none;
+        }
+
+        @media (max-width: 700px) {
+
+            .login-container {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome {
+                padding: 30px;
+            }
+
+            .welcome h1 {
+                font-size: 30px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <div class="welcome">
+
+        <h1>🌸</h1>
+
+        <h1>BharaniBoutique</h1>
+
+        <p>
+            Welcome back!
+            Sign in to continue shopping
+            your favourite collections.
+        </p>
+
+    </div>
+
+
+    <div class="login-box">
+
+        <h2>Welcome Back</h2>
+
+        <p class="subtitle">
+            Login to your account
+        </p>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <label>
+                Username
+            </label>
+
+            <input
+                type="text"
+                name="username"
+                placeholder="Enter your username"
+                required
+            >
+
+
+            <label>
+                Password
+            </label>
+
+            <input
+                type="password"
+                name="password"
+                placeholder="Enter your password"
+                required
+            >
+
+
+            <button
+                type="submit"
+                class="login-btn"
+            >
+                Login
+            </button>
+
+        </form>
+
+
+        <p class="register">
+
+            Don't have an account?
+
+            <a href="/register/">
+                Create Account
+            </a>
+
+        </p>
+
+
+        <div class="home-link">
+
+            <a href="/">
+                ← Back to Home
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

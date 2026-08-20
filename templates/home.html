@@ -1,0 +1,1454 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BharaniBoutique | Elegant Fashion</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #fffaf6;
+            color: #3d2930;
+        }
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+
+            height: 78px;
+
+            padding: 0 6%;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            background: rgba(77, 27, 45, 0.97);
+
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .logo {
+            color: #f4d19b;
+
+            font-family: Georgia, serif;
+
+            font-size: 27px;
+            font-weight: bold;
+
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            display: flex;
+            align-items: center;
+
+            list-style: none;
+
+            gap: 25px;
+        }
+
+        nav ul li a {
+            color: white;
+
+            text-decoration: none;
+
+            font-size: 14px;
+
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #f4d19b;
+        }
+
+        .user-name {
+            color: #f4d19b;
+            font-size: 14px;
+        }
+
+
+        /* =========================
+           HERO
+        ========================= */
+
+        .hero {
+
+            min-height: 650px;
+
+            display: flex;
+            align-items: center;
+
+            position: relative;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(45, 13, 26, 0.82),
+                    rgba(80, 25, 45, 0.48),
+                    rgba(45, 13, 26, 0.35)
+                ),
+                url("{% static 'images\bharani boutique logo.png' %}");
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-content {
+
+            width: 90%;
+            max-width: 1100px;
+
+            margin: auto;
+
+            color: white;
+
+            animation: heroAnimation 1.2s ease;
+        }
+
+        .small-title {
+
+            color: #f4d19b;
+
+            font-size: 15px;
+
+            letter-spacing: 5px;
+
+            text-transform: uppercase;
+
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+
+            font-family: Georgia, serif;
+
+            font-size: clamp(45px, 7vw, 78px);
+
+            line-height: 1.05;
+
+            max-width: 700px;
+
+            margin-bottom: 25px;
+        }
+
+        .hero h1 span {
+            color: #f4d19b;
+        }
+
+        .hero p {
+
+            max-width: 570px;
+
+            color: #f5e9e3;
+
+            font-size: 18px;
+
+            line-height: 1.8;
+
+            margin-bottom: 35px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .primary-btn {
+
+            display: inline-block;
+
+            padding: 15px 35px;
+
+            background: #c79552;
+
+            color: white;
+
+            border-radius: 30px;
+
+            text-decoration: none;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            transition: 0.3s;
+
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .primary-btn:hover {
+
+            transform: translateY(-4px);
+
+            background: #aa7639;
+        }
+
+        .secondary-btn {
+
+            display: inline-block;
+
+            padding: 14px 34px;
+
+            border: 1px solid #f4d19b;
+
+            color: white;
+
+            border-radius: 30px;
+
+            text-decoration: none;
+
+            transition: 0.3s;
+        }
+
+        .secondary-btn:hover {
+            background: #f4d19b;
+            color: #4d1b2d;
+        }
+
+
+        /* =========================
+           SECTION COMMON
+        ========================= */
+
+        .section {
+            padding: 90px 7%;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 55px;
+        }
+
+        .section-heading .mini {
+
+            color: #b78648;
+
+            font-size: 13px;
+
+            letter-spacing: 4px;
+
+            text-transform: uppercase;
+
+            margin-bottom: 10px;
+        }
+
+        .section-heading h2 {
+
+            color: #542238;
+
+            font-family: Georgia, serif;
+
+            font-size: 40px;
+
+            margin-bottom: 12px;
+        }
+
+        .section-heading p {
+
+            color: #7b6c70;
+
+            max-width: 600px;
+
+            margin: auto;
+
+            line-height: 1.7;
+        }
+
+
+        /* =========================
+           ABOUT
+        ========================= */
+
+        .about {
+
+            background: #fff;
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 60px;
+
+            align-items: center;
+        }
+
+        .about-image {
+    min-height: 450px;
+    border-radius: 25px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(90, 38, 56, 0.15),
+            rgba(183, 134, 72, 0.15)
+        ),
+        url("{% static 'images/saree.jpg' %}");
+
+    background-size: cover;
+    background-position: center;
+
+    box-shadow:
+        15px 15px 0 #f0d8bd,
+        0 15px 35px rgba(90, 38, 56, 0.15);
+
+    position: relative;
+    overflow: hidden;
+}
+        .about-text .mini {
+
+            color: #b78648;
+
+            letter-spacing: 4px;
+
+            font-size: 13px;
+
+            text-transform: uppercase;
+        }
+
+        .about-text h2 {
+
+            color: #542238;
+
+            font-family: Georgia, serif;
+
+            font-size: 42px;
+
+            margin: 15px 0 20px;
+        }
+
+        .about-text p {
+
+            color: #706267;
+
+            line-height: 1.9;
+
+            margin-bottom: 20px;
+        }
+
+        .gold-line {
+
+            width: 70px;
+
+            height: 3px;
+
+            background: #c79552;
+
+            margin: 20px 0;
+        }
+
+
+        /* =========================
+           CATEGORY
+        ========================= */
+
+        .categories {
+            background: #fff8f2;
+        }
+
+        .category-grid {
+
+            display: grid;
+
+            grid-template-columns:
+            repeat(4, 1fr);
+
+            gap: 25px;
+        }
+
+        .category-card {
+
+            position: relative;
+
+            height: 360px;
+
+            overflow: hidden;
+
+            border-radius: 20px;
+
+            background: #eee;
+
+            box-shadow:
+                0 10px 30px rgba(84,34,56,0.12);
+
+            transition: 0.4s;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .category-card img {
+
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+
+            transition: 0.5s;
+        }
+
+        .category-card:hover img {
+            transform: scale(1.08);
+        }
+
+        .category-overlay {
+
+            position: absolute;
+
+            left: 0;
+            right: 0;
+            bottom: 0;
+
+            padding: 30px 20px;
+
+            background:
+                linear-gradient(
+                    transparent,
+                    rgba(50,15,30,0.9)
+                );
+
+            color: white;
+        }
+
+        .category-overlay h3 {
+
+            font-family: Georgia, serif;
+
+            font-size: 25px;
+
+            margin-bottom: 6px;
+        }
+
+        .category-overlay p {
+
+            font-size: 13px;
+
+            color: #f3e6df;
+
+            margin-bottom: 12px;
+        }
+
+        .category-link {
+
+            color: #f4d19b;
+
+            text-decoration: none;
+
+            font-size: 13px;
+
+            font-weight: bold;
+        }
+
+
+        /* =========================
+           FEATURES
+        ========================= */
+
+        .features-section {
+            background: white;
+        }
+
+        .features {
+
+            display: grid;
+
+            grid-template-columns:
+            repeat(4, 1fr);
+
+            gap: 20px;
+        }
+
+        .feature {
+
+            text-align: center;
+
+            padding: 35px 20px;
+
+            border: 1px solid #eee1d8;
+
+            border-radius: 18px;
+
+            transition: 0.3s;
+        }
+
+        .feature:hover {
+
+            transform: translateY(-6px);
+
+            box-shadow:
+                0 12px 30px rgba(84,34,56,0.10);
+        }
+
+        .feature-icon {
+
+            width: 65px;
+            height: 65px;
+
+            margin: auto auto 18px;
+
+            display: flex;
+
+            justify-content: center;
+            align-items: center;
+
+            border-radius: 50%;
+
+            background: #f8eadc;
+
+            font-size: 28px;
+        }
+
+        .feature h3 {
+
+            color: #542238;
+
+            margin-bottom: 10px;
+        }
+
+        .feature p {
+
+            color: #817277;
+
+            font-size: 14px;
+
+            line-height: 1.6;
+        }
+
+
+        /* =========================
+           OFFER
+        ========================= */
+
+        .offer {
+
+            margin: 0 7% 90px;
+
+            padding: 70px 30px;
+
+            text-align: center;
+
+            border-radius: 25px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #542238,
+                    #7a304e
+                );
+
+            color: white;
+
+            position: relative;
+
+            overflow: hidden;
+        }
+
+        .offer::before {
+
+            content: "✦";
+
+            position: absolute;
+
+            top: 20px;
+            left: 30px;
+
+            color: #f4d19b;
+
+            font-size: 35px;
+        }
+
+        .offer::after {
+
+            content: "✦";
+
+            position: absolute;
+
+            bottom: 20px;
+            right: 30px;
+
+            color: #f4d19b;
+
+            font-size: 35px;
+        }
+
+        .offer h2 {
+
+            font-family: Georgia, serif;
+
+            font-size: 42px;
+
+            margin-bottom: 12px;
+        }
+
+        .offer p {
+
+            color: #f5e5dc;
+
+            margin-bottom: 28px;
+        }
+
+
+        /* =========================
+           TESTIMONIAL
+        ========================= */
+
+        .testimonial-section {
+            background: #fff8f2;
+        }
+
+        .testimonial {
+
+            max-width: 750px;
+
+            margin: auto;
+
+            text-align: center;
+
+            padding: 45px 30px;
+
+            background: white;
+
+            border-radius: 22px;
+
+            box-shadow: 0 10px 35px rgba(84,34,56,0.08);
+        }
+
+        .stars {
+
+            color: #c79552;
+
+            font-size: 22px;
+
+            letter-spacing: 4px;
+
+            margin-bottom: 20px;
+        }
+
+        .testimonial p {
+
+            color: #6e6266;
+
+            line-height: 1.9;
+
+            font-style: italic;
+
+            font-size: 17px;
+        }
+
+        .testimonial h4 {
+
+            color: #542238;
+
+            margin-top: 20px;
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+
+            background: #32151f;
+
+            color: white;
+
+            padding: 60px 7% 25px;
+        }
+
+        .footer-content {
+
+            display: grid;
+
+            grid-template-columns:
+            2fr 1fr 1fr;
+
+            gap: 50px;
+
+            margin-bottom: 40px;
+        }
+
+        .footer-brand h2 {
+
+            font-family: Georgia, serif;
+
+            color: #f4d19b;
+
+            margin-bottom: 15px;
+        }
+
+        .footer-brand p {
+
+            color: #d7c3c9;
+
+            line-height: 1.8;
+
+            max-width: 400px;
+        }
+
+        footer h3 {
+
+            color: #f4d19b;
+
+            margin-bottom: 18px;
+        }
+
+        footer ul {
+            list-style: none;
+        }
+
+        footer ul li {
+            margin-bottom: 10px;
+        }
+
+        footer ul li a {
+
+            color: #d7c3c9;
+
+            text-decoration: none;
+
+            transition: 0.3s;
+        }
+
+        footer ul li a:hover {
+            color: #f4d19b;
+        }
+
+        .copyright {
+
+            border-top: 1px solid rgba(255,255,255,0.15);
+
+            padding-top: 22px;
+
+            text-align: center;
+
+            color: #bfaeb4;
+
+            font-size: 13px;
+        }
+
+
+        /* =========================
+           ANIMATION
+        ========================= */
+
+        @keyframes heroAnimation {
+
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 950px) {
+
+            nav {
+                height: auto;
+                padding: 18px 5%;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .category-grid,
+            .features {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .about {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image {
+                min-height: 400px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+
+        @media (max-width: 600px) {
+
+            .hero {
+                min-height: 600px;
+            }
+
+            .hero h1 {
+                font-size: 45px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .section {
+                padding: 65px 5%;
+            }
+
+            .section-heading h2,
+            .about-text h2 {
+                font-size: 32px;
+            }
+
+            .category-grid,
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image {
+                min-height: 330px;
+                box-shadow: 8px 8px 0 #f0d8bd;
+            }
+
+            .offer {
+                margin: 0 5% 65px;
+            }
+
+            .offer h2 {
+                font-size: 30px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<nav>
+
+    <div class="logo">
+        🌸 BharaniBoutique
+    </div>
+
+    <ul>
+
+        <li>
+            <a href="/">Home</a>
+        </li>
+
+        <li>
+            <a href="/products/">Products</a>
+        </li>
+
+        <li>
+            <a href="#about">About</a>
+        </li>
+
+        <li>
+            <a href="/contact/">Contact</a>
+        </li>
+
+        <li>
+            <a href="{% url 'my_orders' %}">
+                My Orders
+            </a>
+        </li>
+
+
+        {% if user.is_authenticated %}
+
+            <li>
+                <span class="user-name">
+                    Hi, {{ user.username }} 🌸
+                </span>
+            </li>
+
+            <li>
+                <a href="/logout/">
+                    Logout
+                </a>
+            </li>
+
+        {% else %}
+
+            <li>
+                <a href="/login/">
+                    Login
+                </a>
+            </li>
+
+            <li>
+                <a href="/register/">
+                    Register
+                </a>
+            </li>
+
+        {% endif %}
+
+    </ul>
+
+</nav>
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="small-title">
+            Welcome to BharaniBoutique
+        </div>
+
+        <h1>
+            Elegance <span>That Speaks</span>
+        </h1>
+
+        <p>
+            Discover timeless fashion, graceful designs
+            and beautiful collections thoughtfully chosen
+            to make every occasion special.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="/products/" class="primary-btn">
+                Shop Collection ✨
+            </a>
+
+            <a href="#categories" class="secondary-btn">
+                Explore Categories
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     ABOUT
+========================= -->
+
+<section class="section about" id="about">
+
+    <div class="about-image"></div>
+
+    <div class="about-text">
+
+        <div class="mini">
+            Our Story
+        </div>
+
+        <h2>
+            Where Tradition Meets Style
+        </h2>
+
+        <div class="gold-line"></div>
+
+        <p>
+            Welcome to BharaniBoutique — a place where
+            beautiful fashion meets timeless elegance.
+        </p>
+
+        <p>
+            From graceful sarees to stylish dresses,
+            elegant kurtis and beautiful accessories,
+            we carefully bring together collections
+            for every occasion.
+        </p>
+
+        <a href="/products/" class="primary-btn">
+            Discover More
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     CATEGORIES
+========================= -->
+
+<section class="section categories" id="categories">
+
+    <div class="section-heading">
+
+        <div class="mini">
+            Explore
+        </div>
+
+        <h2>
+            Shop By Category
+        </h2>
+
+        <p>
+            Find a style that feels uniquely yours.
+        </p>
+
+    </div>
+
+
+    <div class="category-grid">
+
+
+        <!-- SAREE -->
+
+        <div class="category-card">
+
+            <img
+                src="{% static 'images\saree.jpg' %}"
+                alt="Sarees"
+            >
+
+            <div class="category-overlay">
+
+                <h3>
+                    Sarees
+                </h3>
+
+                <p>
+                    Graceful styles for special moments.
+                </p>
+
+                <a
+                    href="/category/saree/"
+                    class="category-link"
+                >
+                    SHOP SAREES →
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- DRESS -->
+
+        <div class="category-card">
+
+            <img
+                src="{% static 'images/dress.jpg' %}"
+                alt="Dresses"
+            >
+
+            <div class="category-overlay">
+
+                <h3>
+                    Dresses
+                </h3>
+
+                <p>
+                    Elegant looks for every occasion.
+                </p>
+
+                <a
+                    href="/category/dress/"
+                    class="category-link"
+                >
+                    SHOP DRESSES →
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- KURTI -->
+
+        <div class="category-card">
+
+            <img
+                src="{% static 'images/kurti.jpg' %}"
+                alt="Kurtis"
+            >
+
+            <div class="category-overlay">
+
+                <h3>
+                    Kurtis
+                </h3>
+
+                <p>
+                    Comfortable and stylish everyday fashion.
+                </p>
+
+                <a
+                    href="/category/kurti/"
+                    class="category-link"
+                >
+                    SHOP KURTIS →
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- ACCESSORIES -->
+
+        <div class="category-card">
+
+            <img
+                src="{% static 'images/accessories.jpg' %}"
+                alt="Accessories"
+            >
+
+            <div class="category-overlay">
+
+                <h3>
+                    Accessories
+                </h3>
+
+                <p>
+                    Beautiful details to complete your look.
+                </p>
+
+                <a
+                    href="/category/accessories/"
+                    class="category-link"
+                >
+                    SHOP ACCESSORIES →
+                </a>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     WHY CHOOSE US
+========================= -->
+
+<section class="section features-section">
+
+    <div class="section-heading">
+
+        <div class="mini">
+            BharaniBoutique
+        </div>
+
+        <h2>
+            Why Choose Us?
+        </h2>
+
+        <p>
+            Beautiful products and a simple shopping experience.
+        </p>
+
+    </div>
+
+
+    <div class="features">
+
+
+        <div class="feature">
+
+            <div class="feature-icon">
+                💎
+            </div>
+
+            <h3>
+                Quality
+            </h3>
+
+            <p>
+                Carefully selected collections
+                with beautiful designs.
+            </p>
+
+        </div>
+
+
+        <div class="feature">
+
+            <div class="feature-icon">
+                🚚
+            </div>
+
+            <h3>
+                Easy Shopping
+            </h3>
+
+            <p>
+                Browse and shop your favourite
+                styles with ease.
+            </p>
+
+        </div>
+
+
+        <div class="feature">
+
+            <div class="feature-icon">
+                🔒
+            </div>
+
+            <h3>
+                Secure Orders
+            </h3>
+
+            <p>
+                Your account and order
+                information are protected.
+            </p>
+
+        </div>
+
+
+        <div class="feature">
+
+            <div class="feature-icon">
+                💝
+            </div>
+
+            <h3>
+                Made With Care
+            </h3>
+
+            <p>
+                Every collection is selected
+                with love and attention.
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     OFFER
+========================= -->
+
+<section class="offer">
+
+    <h2>
+        Something Beautiful Awaits ✨
+    </h2>
+
+    <p>
+        Explore our latest fashion collections today.
+    </p>
+
+    <a href="/products/" class="primary-btn">
+        Shop Now
+    </a>
+
+</section>
+
+
+<!-- =========================
+     TESTIMONIAL
+========================= -->
+
+<section class="section testimonial-section">
+
+    <div class="section-heading">
+
+        <div class="mini">
+            Happy Shopping
+        </div>
+
+        <h2>
+            Loved By Our Customers
+        </h2>
+
+    </div>
+
+
+    <div class="testimonial">
+
+        <div class="stars">
+            ★★★★★
+        </div>
+
+        <p>
+            "Beautiful collections, elegant designs and
+            such a lovely shopping experience. BharaniBoutique
+            makes finding something special so easy."
+        </p>
+
+        <h4>
+            — A Happy Customer 🌸
+        </h4>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+    <div class="footer-content">
+
+
+        <div class="footer-brand">
+
+            <h2>
+                🌸 BharaniBoutique
+            </h2>
+
+            <p>
+                Elegant fashion for every beautiful moment.
+                Discover styles that celebrate your personality
+                and make every occasion memorable.
+            </p>
+
+        </div>
+
+
+        <div>
+
+            <h3>
+                Quick Links
+            </h3>
+
+            <ul>
+
+                <li>
+                    <a href="/">
+                        Home
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/products/">
+                        Products
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#about">
+                        About
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/contact/">
+                        Contact
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
+
+        <div>
+
+            <h3>
+                Customer
+            </h3>
+
+            <ul>
+
+                <li>
+                    <a href="/login/">
+                        Login
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/register/">
+                        Register
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{% url 'my_orders' %}">
+                        My Orders
+                    </a>
+                </li>
+
+                <li>
+                    <a href="/products/">
+                        Shop Now
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
+
+    </div>
+
+
+    <div class="copyright">
+
+        © 2026 BharaniBoutique • Beautiful Fashion • Beautiful You
+
+    </div>
+
+</footer>
+
+
+</body>
+
+</html>

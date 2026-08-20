@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+```
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Order Details | BharaniBoutique</title>
+
+<style>
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    body {
+        background: #fff8f5;
+        color: #333;
+    }
+
+    nav {
+        background: #5a2638;
+        padding: 18px 7%;
+
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .logo {
+        color: white;
+        font-size: 25px;
+        font-weight: bold;
+    }
+
+    nav a {
+        color: white;
+        text-decoration: none;
+        margin-left: 25px;
+    }
+
+    nav a:hover {
+        color: #ffd6df;
+    }
+
+    .page-title {
+        text-align: center;
+        padding: 45px 20px 25px;
+    }
+
+    .page-title h1 {
+        color: #5a2638;
+        font-size: 40px;
+    }
+
+    .container {
+        width: 90%;
+        max-width: 900px;
+        margin: 20px auto 60px;
+    }
+
+    .box {
+        background: white;
+        padding: 30px;
+        margin-bottom: 25px;
+        border-radius: 20px;
+
+        box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+    }
+
+    .box h2 {
+        color: #5a2638;
+        margin-bottom: 20px;
+    }
+
+    .order-info p {
+        margin: 10px 0;
+        font-size: 16px;
+    }
+
+    .status {
+        color: green;
+        font-weight: bold;
+    }
+
+    .item {
+        display: flex;
+        justify-content: space-between;
+
+        padding: 15px 0;
+
+        border-bottom: 1px solid #eee;
+    }
+
+    .item-name {
+        font-weight: 600;
+        color: #555;
+    }
+
+    .item-price {
+        color: #5a2638;
+        font-weight: bold;
+    }
+
+    .total {
+        display: flex;
+        justify-content: space-between;
+
+        margin-top: 25px;
+
+        font-size: 23px;
+        font-weight: bold;
+
+        color: #5a2638;
+    }
+
+    .back-btn {
+        display: inline-block;
+
+        padding: 13px 28px;
+
+        background: #5a2638;
+        color: white;
+
+        text-decoration: none;
+
+        border-radius: 30px;
+    }
+
+    .back-btn:hover {
+        background: #7a3a50;
+    }
+
+    @media (max-width: 700px) {
+
+        nav {
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .item {
+            flex-direction: column;
+            gap: 5px;
+        }
+
+    }
+    /* ORDER TRACKER */
+
+.tracker {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    margin-top: 35px;
+    padding: 20px 0;
+}
+
+.tracker-step {
+    text-align: center;
+    width: 120px;
+}
+
+.circle {
+    width: 40px;
+    height: 40px;
+    margin: auto;
+    border-radius: 50%;
+    background: #ddd;
+    color: white;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-weight: bold;
+}
+
+.tracker-step.active .circle {
+    background: #5a2638;
+}
+
+.tracker-step p {
+    margin-top: 10px;
+    font-size: 13px;
+    color: #777;
+}
+
+.tracker-step.active p {
+    color: #5a2638;
+    font-weight: bold;
+}
+
+.tracker-line {
+    width: 50px;
+    height: 3px;
+    background: #ddd;
+    margin-top: 19px;
+}
+
+</style>
+
+
+
+
+</head>
+
+<body>
+
+<nav>
+
+```
+<div class="logo">
+    🌸 BharaniBoutique
+</div>
+
+<div>
+
+    <a href="/">Home</a>
+
+    <a href="/products/">Products</a>
+
+    <a href="/cart/">🛒 Cart</a>
+
+    <a href="/my-orders/">My Orders</a>
+
+</div>
+```
+
+</nav>
+
+<section class="page-title">
+
+```
+<h1>Order Details 🌸</h1>
+```
+
+</section>
+
+<div class="container">
+
+```
+<!-- ORDER INFORMATION -->
+
+<div class="box">
+
+    <h2>Order Information</h2>
+
+    <div class="order-info">
+
+        <p>
+            <strong>Order Number:</strong>
+            #{{ order.id }}
+        </p>
+
+        <p>
+            <strong>Date:</strong>
+            {{ order.created_at|date:"d M Y, h:i A" }}
+        </p>
+
+        <p>
+            <strong>Status:</strong>
+            <span class="status">
+                {{ order.status }}
+            </span>
+        </p>
+
+        <!-- ORDER TRACKER -->
+
+<div class="tracker">
+
+    <div class="tracker-step
+        {% if order.status == 'Placed' or order.status == 'processing' or order.status == 'Shipped' or order.status == 'Out for Delivery' or order.status == 'Delivered' %}
+        active
+        {% endif %}">
+        <div class="circle">✓</div>
+        <p>Order Placed</p>
+    </div>
+
+    <div class="tracker-line"></div>
+
+    <div class="tracker-step
+        {% if order.status == 'processing' or order.status == 'Shipped' or order.status == 'Out for Delivery' or order.status == 'Delivered' %}
+        active
+        {% endif %}">
+        <div class="circle">✓</div>
+        <p>Processing</p>
+    </div>
+
+    <div class="tracker-line"></div>
+
+    <div class="tracker-step
+        {% if order.status == 'Shipped' or order.status == 'Out for Delivery' or order.status == 'Delivered' %}
+        active
+        {% endif %}">
+        <div class="circle">✓</div>
+        <p>Shipped</p>
+    </div>
+
+    <div class="tracker-line"></div>
+
+    <div class="tracker-step
+        {% if order.status == 'Out for Delivery' or order.status == 'Delivered' %}
+        active
+        {% endif %}">
+        <div class="circle">✓</div>
+        <p>Out for Delivery</p>
+    </div>
+
+    <div class="tracker-line"></div>
+
+    <div class="tracker-step
+        {% if order.status == 'Delivered' %}
+        active
+        {% endif %}">
+        <div class="circle">✓</div>
+        <p>Delivered</p>
+    </div>
+
+</div>
+
+    </div>
+
+</div>
+
+
+<!-- DELIVERY DETAILS -->
+
+<div class="box">
+
+    <h2>Delivery Details</h2>
+
+    <div class="order-info">
+
+        <p>
+            <strong>Name:</strong>
+            {{ order.full_name }}
+        </p>
+
+        <p>
+            <strong>Phone:</strong>
+            {{ order.phone }}
+        </p>
+
+        <p>
+            <strong>Address:</strong>
+            {{ order.address }}
+        </p>
+
+        <p>
+            <strong>City:</strong>
+            {{ order.city }}
+        </p>
+
+        <p>
+            <strong>Pincode:</strong>
+            {{ order.pincode }}
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- PRODUCTS -->
+
+<div class="box">
+
+    <h2>Ordered Products</h2>
+
+    {% for item in order.items.all %}
+
+    <div class="item">
+
+        <span class="item-name">
+
+            {{ item.product.name }}
+            × {{ item.quantity }}
+
+        </span>
+
+        <span class="item-price">
+
+            ₹{{ item.price }}
+
+        </span>
+
+    </div>
+
+    {% endfor %}
+
+
+    <div class="total">
+
+        <span>Total</span>
+
+        <span>
+            ₹{{ order.total_amount }}
+        </span>
+
+    </div>
+
+</div>
+
+
+<a href="{% url 'my_orders' %}" class="back-btn">
+    ← Back to My Orders
+</a>
+```
+
+</div>
+
+</body>
+
+</html>

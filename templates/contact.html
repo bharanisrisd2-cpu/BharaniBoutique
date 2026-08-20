@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Contact | BharaniBoutique</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            background: #fff8f5;
+            color: #333;
+        }
+
+        /* NAVBAR */
+
+        nav {
+            background: #5a2638;
+            padding: 18px 7%;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: white;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+        }
+
+        nav ul li a:hover {
+            color: #ffd6df;
+        }
+
+        /* CONTACT */
+
+        .contact-section {
+            max-width: 1000px;
+            margin: 60px auto;
+            padding: 50px;
+
+            background: white;
+            border-radius: 20px;
+
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+
+            text-align: center;
+        }
+
+        .contact-section h1 {
+            color: #5a2638;
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .contact-section > p {
+            color: #666;
+            margin-bottom: 40px;
+        }
+
+        /* CONTACT CARDS */
+
+        .contact-container {
+            display: grid;
+
+            grid-template-columns:
+            repeat(auto-fit, minmax(220px, 1fr));
+
+            gap: 25px;
+        }
+
+        .contact-card {
+            background: #fff8f5;
+            padding: 30px 20px;
+            border-radius: 15px;
+        }
+
+        .contact-card h2 {
+            color: #5a2638;
+            margin-bottom: 12px;
+        }
+
+        .contact-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #5a2638;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        footer p {
+            margin: 5px;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 600px) {
+
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                gap: 15px;
+            }
+
+            .contact-section {
+                margin: 30px 15px;
+                padding: 30px 20px;
+            }
+
+            .contact-section h1 {
+                font-size: 32px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+
+    <div class="logo">
+        🌸 BharaniBoutique
+    </div>
+
+    <ul>
+
+        <li>
+            <a href="/">Home</a>
+        </li>
+
+        <li>
+            <a href="/products/">Products</a>
+        </li>
+
+        <li>
+            <a href="/about/">About</a>
+        </li>
+
+        <li>
+            <a href="/contact/">Contact</a>
+        </li>
+
+    </ul>
+
+</nav>
+
+
+<!-- CONTACT -->
+
+<section class="contact-section">
+
+    <h1>
+        📞 Contact Us
+    </h1>
+
+    <p>
+        We would love to hear from you!
+        Feel free to contact BharaniBoutique.
+    </p>
+
+
+    <div class="contact-container">
+
+
+        <div class="contact-card">
+
+            <h2>📱 Phone</h2>
+
+            <p>
+                +91 9876543210
+            </p>
+
+        </div>
+
+
+        <div class="contact-card">
+
+            <h2>📧 Email</h2>
+
+            <p>
+                bharaniboutique@gmail.com
+            </p>
+
+        </div>
+
+
+        <div class="contact-card">
+
+            <h2>📍 Location</h2>
+
+            <p>
+                Coimbatore, Tamil Nadu
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>
+        © 2026 BharaniBoutique
+    </p>
+
+    <p>
+        Beautiful Fashion • Beautiful You
+    </p>
+
+</footer>
+
+</body>
+
+</html>

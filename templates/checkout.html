@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+```
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Checkout | BharaniBoutique</title>
+
+<style>
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    body {
+        background: #fff8f5;
+        color: #333;
+    }
+
+    /* NAVBAR */
+
+    nav {
+        background: #5a2638;
+        padding: 18px 7%;
+
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .logo {
+        color: white;
+        font-size: 25px;
+        font-weight: bold;
+    }
+
+    nav a {
+        color: white;
+        text-decoration: none;
+        margin-left: 25px;
+    }
+
+    nav a:hover {
+        color: #ffd6df;
+    }
+
+    /* TITLE */
+
+    .page-title {
+        text-align: center;
+        padding: 50px 20px 30px;
+    }
+
+    .page-title h1 {
+        color: #5a2638;
+        font-size: 42px;
+        margin-bottom: 10px;
+    }
+
+    .page-title p {
+        color: #777;
+        font-size: 17px;
+    }
+
+    /* CHECKOUT */
+
+    .checkout-container {
+        width: 90%;
+        max-width: 1000px;
+        margin: 20px auto 70px;
+
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+    }
+
+    .checkout-box {
+        background: white;
+        padding: 30px;
+        border-radius: 20px;
+
+        box-shadow:
+            0 5px 18px rgba(0,0,0,0.08);
+    }
+
+    .checkout-box h2 {
+        color: #5a2638;
+        margin-bottom: 25px;
+    }
+
+    /* FORM */
+
+    label {
+        display: block;
+        color: #555;
+        font-weight: 600;
+        margin-bottom: 7px;
+    }
+
+    input,
+    textarea {
+        width: 100%;
+
+        padding: 13px;
+
+        border: 1px solid #ddd;
+        border-radius: 10px;
+
+        margin-bottom: 18px;
+
+        font-size: 15px;
+    }
+
+    textarea {
+        height: 100px;
+        resize: none;
+    }
+
+    input:focus,
+    textarea:focus {
+        outline: none;
+        border-color: #5a2638;
+    }
+
+    /* ORDER SUMMARY */
+
+    .summary-item {
+        display: flex;
+        justify-content: space-between;
+
+        padding: 12px 0;
+
+        border-bottom: 1px solid #eee;
+    }
+
+    .summary-item span:first-child {
+        color: #555;
+    }
+
+    .summary-item span:last-child {
+        color: #5a2638;
+        font-weight: 600;
+    }
+
+    .total {
+        display: flex;
+        justify-content: space-between;
+
+        margin-top: 25px;
+
+        font-size: 22px;
+        font-weight: bold;
+
+        color: #5a2638;
+    }
+
+    /* BUTTON */
+
+    .place-order-btn {
+        width: 100%;
+
+        margin-top: 25px;
+
+        padding: 15px;
+
+        border: none;
+
+        background: #5a2638;
+        color: white;
+
+        border-radius: 30px;
+
+        font-size: 17px;
+        font-weight: bold;
+
+        cursor: pointer;
+    }
+
+    .place-order-btn:hover {
+        background: #7a3a50;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 700px) {
+
+        nav {
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .checkout-container {
+            grid-template-columns: 1fr;
+        }
+
+    }
+
+</style>
+```
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+
+```
+<div class="logo">
+    🌸 BharaniBoutique
+</div>
+
+<div>
+
+    <a href="/">Home</a>
+
+    <a href="/products/">Products</a>
+
+    <a href="/cart/">🛒 Cart</a>
+
+    <a href="/about/">About</a>
+
+</div>
+```
+
+</nav>
+
+<!-- TITLE -->
+
+<section class="page-title">
+
+```
+<h1>Checkout 🌸</h1>
+
+<p>Complete your order with BharaniBoutique</p>
+```
+
+</section>
+
+<!-- CHECKOUT -->
+
+<form method="POST">
+
+```
+{% csrf_token %}
+
+<div class="checkout-container">
+
+    <!-- CUSTOMER DETAILS -->
+
+    <div class="checkout-box">
+
+        <h2>Delivery Details</h2>
+
+        <form method="POST" action="{% url 'checkout' %}">
+    {% csrf_token %}
+
+        <label>
+            Full Name
+        </label>
+
+        <input
+            type="text"
+            name="full_name"
+            placeholder="Enter your full name"
+            required
+        >
+
+        <label>
+            Phone Number
+        </label>
+
+        <input
+            type="tel"
+            name="phone"
+            placeholder="Enter your phone number"
+            required
+        >
+
+        <label>
+            Delivery Address
+        </label>
+
+        <textarea
+            name="address"
+            placeholder="Enter your complete address"
+            required
+        ></textarea>
+
+        <label>
+            City
+        </label>
+
+        <input
+            type="text"
+            name="city"
+            placeholder="Enter your city"
+            required
+        >
+
+        <label>
+            Pincode
+        </label>
+
+        <input
+            type="text"
+            name="pincode"
+            placeholder="Enter your pincode"
+            required
+        >
+
+         <button
+            class="place-order-btn"
+            type="submit">
+            Place Order 🌸
+        </button>
+
+    </form>
+
+
+    </div>
+
+    <!-- ORDER SUMMARY -->
+
+    <div class="checkout-box">
+
+        <h2>Order Summary</h2>
+
+        {% for item in items %}
+
+        <div class="summary-item">
+
+            <span>
+                {{ item.product.name }} × {{ item.quantity }}
+            </span>
+
+            <span>
+                ₹{{ item.product.price }}
+            </span>
+
+        </div>
+
+        {% endfor %}
+
+        <div class="total">
+
+            <span>
+                Total
+            </span>
+
+            <span>
+                ₹{{ total }}
+            </span>
+
+        </div>
+
+        <button
+            class="place-order-btn"
+            type="submit">
+
+            Place Order 🌸
+
+        </button>
+
+    </div>
+
+</div>
+```
+
+</form>
+
+</body>
+
+</html>

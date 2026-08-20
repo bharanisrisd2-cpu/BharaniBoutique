@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>My Orders | BharaniBoutique</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            background: #fff8f5;
+            color: #333;
+        }
+
+        nav {
+            background: #5a2638;
+            padding: 18px 7%;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: white;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+        }
+
+        .title {
+            text-align: center;
+            padding: 50px 20px 30px;
+        }
+
+        .title h1 {
+            color: #5a2638;
+            font-size: 40px;
+        }
+
+        .orders-container {
+            width: 90%;
+            max-width: 900px;
+            margin: 20px auto 70px;
+        }
+
+        .order-box {
+            background: white;
+            margin-bottom: 25px;
+            padding: 25px;
+            border-radius: 18px;
+
+            box-shadow:
+                0 5px 18px rgba(0,0,0,0.08);
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .order-header h2 {
+            color: #5a2638;
+        }
+
+        .status {
+            color: green;
+            font-weight: bold;
+        }
+
+        .item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .total {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+
+            font-size: 20px;
+            font-weight: bold;
+            color: #5a2638;
+        }
+
+        .empty {
+            text-align: center;
+            background: white;
+            padding: 50px;
+            border-radius: 20px;
+        }
+
+        .shop-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 13px 25px;
+
+            background: #5a2638;
+            color: white;
+
+            text-decoration: none;
+            border-radius: 25px;
+        }
+
+        @media (max-width: 700px) {
+
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .order-header {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+        }
+
+        .view-btn {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 8px 18px;
+    background: #5a2638;
+    color: white;
+    text-decoration: none;
+    border-radius: 20px;
+}
+
+.view-btn:hover {
+    background: #7a3a50;
+}
+
+.order-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.status {
+    padding: 7px 16px;
+    border-radius: 20px;
+    background: #fff0f5;
+    color: #5a2638;
+    font-weight: bold;
+}
+
+@media (max-width: 700px) {
+    .order-actions {
+        flex-wrap: wrap;
+    }
+}
+
+    </style>
+
+</head>
+
+<body>
+
+<nav>
+
+    <div class="logo">
+        🌸 BharaniBoutique
+    </div>
+
+    <div>
+
+        <a href="/">Home</a>
+
+        <a href="/products/">Products</a>
+
+        <a href="/cart/">🛒 Cart</a>
+
+        <a href="/my-orders/">My Orders</a>
+
+    </div>
+
+</nav>
+
+
+<section class="title">
+
+    <h1>My Orders 🌸</h1>
+
+</section>
+
+
+<div class="orders-container">
+
+    {% if orders %}
+
+        {% for order in orders %}
+
+            <div class="order-box">
+
+              <div class="order-header">
+
+    <h2>
+        Order #{{ order.id }}
+    </h2>
+
+    <div class="order-actions">
+
+        <span class="status">
+            {{ order.status }}
+        </span>
+
+        <a href="{% url 'order_detail' order.id %}" class="view-btn">
+            View Order
+        </a>
+
+    </div>
+
+</div> 
+                <p>
+                    <strong>Date:</strong>
+                    {{ order.created_at|date:"d M Y, h:i A" }}
+                </p>
+
+                <br>
+
+                {% for item in order.items.all %}
+
+                    <div class="item">
+
+                        <span>
+                            {{ item.product.name }}
+                            × {{ item.quantity }}
+                        </span>
+
+                        <span>
+                            ₹{{ item.price }}
+                        </span>
+
+                    </div>
+                    
+
+                {% endfor %}
+
+                <div class="total">
+
+                    <span>
+                        Total
+                    </span>
+
+                    <span>
+                        ₹{{ order.total_amount }}
+                    </span>
+
+                </div>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty">
+
+            <h2>No Orders Yet 🌸</h2>
+
+            <p>
+                You haven't placed any orders yet.
+            </p>
+
+            <a href="/products/" class="shop-btn">
+                Start Shopping
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+
+</html>
